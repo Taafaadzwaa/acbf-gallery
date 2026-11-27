@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#12100D">
+  <title>ACBF Summit 2026 – Photo Gallery</title>
+  <meta name="description" content="Private photo gallery for ACBF Summit 2026 delegates.">
+
+  <!-- LOGO: assets/acbf-logo.png (tab icon and every .js-logo image) -->
+  <link rel="icon" href="assets/acbf-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="is-locked">
+
+  <!-- ==========================================================
+       PIN SCREEN
+       ========================================================== -->
+  <section class="gate" id="gate" aria-labelledby="gate-title">
+    <div class="gate__pattern" aria-hidden="true"></div>
+
+    <div class="gate__inner">
+      <div class="emblem" style="--d:0">
+        <svg class="emblem__ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" class="ring-dash"/>
+          <circle cx="100" cy="100" r="88" class="ring-ticks"/>
+          <circle cx="100" cy="100" r="80" class="ring-hair"/>
+          <path d="M100 0 104 4 100 8 96 4Z M100 192 104 196 100 200 96 196Z M0 100 4 96 8 100 4 104Z M192 100 196 96 200 100 196 104Z" class="ring-diamonds"/>
+        </svg>
+        <img class="emblem__logo js-logo" src="assets/acbf-logo.png" alt="ACBF logo" width="140" height="140">
+      </div>
+
+      <p class="meta" style="--d:1">
+        <span class="meta__rule" aria-hidden="true"></span>
+        <span>ACBF SUMMIT 2026</span>
+        <span class="meta__rule" aria-hidden="true"></span>
+      </p>
+
+      <h1 class="gate__title" id="gate-title" style="--d:2">PHOTO GALLERY</h1>
+
+      <form class="pin" id="pin-form" novalidate autocomplete="off" style="--d:3">
+        <p class="pin__label" id="pin-label">Enter your PIN</p>
+
+        <div class="pin__digits" id="pin-digits" role="group" aria-labelledby="pin-label">
+          <input class="pin__digit" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="PIN digit 1">
+          <input class="pin__digit" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="PIN digit 2">
+          <input class="pin__digit" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="PIN digit 3">
+          <input class="pin__digit" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="PIN digit 4">
+        </div>
+
+        <button type="button" class="pin__toggle" id="pin-toggle" aria-pressed="false" aria-controls="pin-digits">Show PIN</button>
+
+        <p class="pin__error" id="pin-error" role="alert" aria-live="assertive"></p>
+
+        <button type="submit" class="btn btn--gold pin__submit" id="pin-submit">ENTER GALLERY</button>
+      </form>
+
+      <p class="gate__note" style="--d:4">Your private PIN helps keep the summit photos within the delegate community.</p>
+    </div>
+  </section>
+
+  <!-- Short transition after a correct PIN -->
+  <div class="granted" id="granted" aria-hidden="true">
+    <div class="granted__inner">
+      <svg class="granted__ring" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="88" class="ring-ticks"/>
+        <circle cx="100" cy="100" r="96" class="ring-draw"/>
+      </svg>
+      <p class="granted__text">ACCESS GRANTED</p>
+      <p class="granted__sub">Opening the gallery</p>
+    </div>
+  </div>
+  <p class="visually-hidden" id="granted-live" aria-live="polite"></p>
+
+
+  <!-- ==========================================================
+       GALLERY (shown after the PIN)
+       ========================================================== -->
+  <div class="app" id="app" hidden>
+
+    <!-- Top bar: logo + day tabs -->
+    <header class="topbar">
+      <a class="topbar__brand" href="#top" aria-label="Back to top">
+        <img class="topbar__logo js-logo" src="assets/acbf-logo.png" alt="" width="40" height="40">
+        <span class="topbar__name">
+          <span class="topbar__event">ACBF Summit 2026</span>
+          <span class="topbar__sub">Photo gallery</span>
+        </span>
+      </a>
+      <nav class="daynav" aria-label="Summit days">
+        <a class="daynav__link" href="#thursday" data-daylink="thursday"><span class="daynav__dot" aria-hidden="true"></span>Thursday</a>
+        <a class="daynav__link" href="#friday" data-daylink="friday"><span class="daynav__dot" aria-hidden="true"></span>Friday</a>
+        <a class="daynav__link" href="#saturday" data-daylink="saturday"><span class="daynav__dot" aria-hidden="true"></span>Saturday</a>
+      </nav>
+    </header>
+
+    <main id="top">
+
+      <!-- Short dark header -->
+      <section class="masthead" aria-labelledby="gallery-title">
+        <div class="masthead__pattern" aria-hidden="true"></div>
+        <svg class="masthead__ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" class="ring-dash"/>
+          <circle cx="100" cy="100" r="88" class="ring-ticks"/>
+          <circle cx="100" cy="100" r="80" class="ring-hair"/>
+        </svg>
+
+        <div class="masthead__content">
+          <p class="meta meta--left">
+            <span>ACBF SUMMIT 2026</span>
+            <span class="meta__rule" aria-hidden="true"></span>
+          </p>
+          <h1 class="masthead__title" id="gallery-title" tabindex="-1">
+            <span class="line"><span>PHOTO GALLERY</span></span>
+          </h1>
+          <p class="masthead__intro">Photos from the summit will be added here throughout the event.</p>
+        </div>
+
+        <div class="masthead__foot">
+          <a class="scroll-cue" href="#thursday">
+            <span>CHOOSE A DAY</span>
+            <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+          </a>
+          <button type="button" class="ulink masthead__lock" id="lock-btn">Lock gallery</button>
+        </div>
+      </section>
+
+      <!-- THURSDAY -->
+      <section class="day day--light" id="thursday" data-day="thursday" aria-labelledby="thursday-title">
+        <div class="band" aria-hidden="true"></div>
+        <div class="day__inner">
+          <div class="day__head">
+            <h2 class="day__title" id="thursday-title">Thursday</h2>
+            <span class="day__count" data-count></span>
+            <span class="day__badge" data-badge hidden>COMING SOON</span>
+          </div>
+          <p class="day__note" data-note hidden>The full Thursday folder will be linked here soon.</p>
+          <a class="day__btn" data-drive-link>THURSDAY PICTURES <span class="day__arrow" aria-hidden="true">→</span></a>
+          <div class="carousel" data-carousel hidden></div>
+        </div>
+      </section>
+
+      <!-- FRIDAY + SATURDAY (on the purple "world" band) -->
+      <div class="later">
+        <div class="later__pattern" aria-hidden="true"></div>
+        <figure class="later__globe" aria-hidden="true">
+          <svg viewBox="0 0 600 600">
+            <defs>
+              <path id="label-orbit" d="M300 300 m-246 0 a246 246 0 1 1 492 0 a246 246 0 1 1 -492 0"/>
+            </defs>
+            <g class="globe-ring">
+              <circle cx="300" cy="300" r="286" class="g-dash"/>
+              <circle cx="300" cy="300" r="270" class="g-ticks"/>
+              <circle cx="300" cy="300" r="226" class="g-hair"/>
+              <text class="g-label"><textPath href="#label-orbit" startOffset="0%">AFRICA</textPath></text>
+              <text class="g-label"><textPath href="#label-orbit" startOffset="16.6%">EUROPE</textPath></text>
+              <text class="g-label"><textPath href="#label-orbit" startOffset="33.3%">ASIA</textPath></text>
+              <text class="g-label"><textPath href="#label-orbit" startOffset="50%">OCEANIA</textPath></text>
+              <text class="g-label"><textPath href="#label-orbit" startOffset="66.6%">SOUTH AMERICA</textPath></text>
+              <text class="g-label"><textPath href="#label-orbit" startOffset="83.3%">NORTH AMERICA</textPath></text>
+            </g>
+            <g>
+              <circle cx="300" cy="300" r="200" class="g-line"/>
+              <ellipse cx="300" cy="300" rx="140" ry="200" class="g-line g-soft"/>
+              <ellipse cx="300" cy="300" rx="70" ry="200" class="g-line g-soft"/>
+              <line x1="100" y1="300" x2="500" y2="300" class="g-line g-soft"/>
+              <line x1="127" y1="200" x2="473" y2="200" class="g-line g-soft"/>
+              <line x1="127" y1="400" x2="473" y2="400" class="g-line g-soft"/>
+              <g transform="translate(222 212) scale(1.56)">
+                <path class="g-africa" d="M30 8 40 5 52 7 60 9 66 8 70 12 76 25 82 33 95 35 90 44 82 55 78 65 74 75 70 85 62 98 55 104 48 102 44 92 40 78 42 65 38 55 30 52 20 50 10 45 4 36 6 28 14 18 22 12Z"/>
+                <ellipse class="g-africa" cx="88" cy="82" rx="3" ry="8" transform="rotate(18 88 82)"/>
+              </g>
+            </g>
+          </svg>
+        </figure>
+
+        <section class="day day--dark" id="friday" data-day="friday" aria-labelledby="friday-title">
+          <div class="day__inner">
+            <div class="day__head">
+              <h2 class="day__title" id="friday-title">Friday</h2>
+              <span class="day__count" data-count></span>
+              <span class="day__badge" data-badge hidden>COMING SOON</span>
+            </div>
+            <p class="day__note" data-note hidden>Friday photos will be added soon.</p>
+            <a class="day__btn" data-drive-link>FRIDAY PICTURES <span class="day__arrow" aria-hidden="true">→</span></a>
+            <div class="carousel" data-carousel hidden></div>
+          </div>
+        </section>
+
+        <section class="day day--dark" id="saturday" data-day="saturday" aria-labelledby="saturday-title">
+          <div class="day__inner">
+            <div class="day__head">
+              <h2 class="day__title" id="saturday-title">Saturday</h2>
+              <span class="day__count" data-count></span>
+              <span class="day__badge" data-badge hidden>COMING SOON</span>
+            </div>
+            <p class="day__note" data-note hidden>Photos will be added after Saturday’s sessions.</p>
+            <a class="day__btn" data-drive-link>SATURDAY PICTURES <span class="day__arrow" aria-hidden="true">→</span></a>
+            <div class="carousel" data-carousel hidden></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Compact footer -->
+    <footer class="footer">
+      <div class="band band--dark" aria-hidden="true"></div>
+      <div class="footer__inner">
+        <div class="credit">
+          <p class="credit__line">Photography and website by <strong>Tafadzwa Chipangura</strong></p>
+          <p class="credit__roles">Web Developer | Software Engineer | Content Creator</p>
+          <ul class="credit__contact">
+            <li><span class="credit__key">Phone:</span> <a class="ulink" href="tel:+27633660997">+27 63 366 0997</a></li>
+            <li><span class="credit__key">Email:</span> <a class="ulink" href="mailto:ctafadzwa@icloud.com">ctafadzwa@icloud.com</a></li>
+          </ul>
+        </div>
+        <a class="signature" href="https://elorapixel.online" target="_blank" rel="noopener noreferrer" aria-label="Website Design and Development by Elora Pixel (opens in a new tab)">
+          <span class="signature__label">WEBSITE DESIGN &amp; DEVELOPMENT BY</span>
+          <span class="signature__name">ELORA PIXEL</span>
+          <span class="signature__url">elorapixel.online ↗</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ==========================================================
+       LIGHTBOX (tap a carousel photo)
+       ========================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+
+    <div class="lightbox__bar">
+      <p class="lightbox__counter" aria-live="polite">
+        <span id="lb-current">01</span><span class="lightbox__slash">/</span><span id="lb-total">10</span>
+      </p>
+      <div class="lightbox__actions">
+        <a class="lightbox__download ulink" id="lb-download" href="#" download>Download</a>
+        <button type="button" class="round-btn" id="lb-close" aria-label="Close photo viewer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <figure class="lightbox__stage" id="lb-stage">
+      <img class="lightbox__img" id="lb-img" alt="" draggable="false">
+      <figcaption class="lightbox__caption" id="lb-caption"></figcaption>
+    </figure>
+
+    <button type="button" class="round-btn lightbox__nav lightbox__nav--prev" id="lb-prev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+    </button>
+    <button type="button" class="round-btn lightbox__nav lightbox__nav--next" id="lb-next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
