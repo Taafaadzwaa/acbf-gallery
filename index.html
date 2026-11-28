@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#12100D">
-  <title>ACBF Summit 2026 – Photo Gallery</title>
+  <title>ACBF Investment Summit 2026 – Photo Gallery</title>
   <meta name="description" content="Private photo gallery for ACBF Summit 2026 delegates.">
 
   <!-- LOGO: assets/acbf-logo.png (tab icon and every .js-logo image) -->
@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300;400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -27,21 +27,20 @@
     <div class="gate__pattern" aria-hidden="true"></div>
 
     <div class="gate__inner">
-      <div class="emblem" style="--d:0">
-        <svg class="emblem__ring" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="96" class="ring-dash"/>
-          <circle cx="100" cy="100" r="88" class="ring-ticks"/>
-          <circle cx="100" cy="100" r="80" class="ring-hair"/>
-          <path d="M100 0 104 4 100 8 96 4Z M100 192 104 196 100 200 96 196Z M0 100 4 96 8 100 4 104Z M192 100 196 96 200 100 196 104Z" class="ring-diamonds"/>
-        </svg>
-        <img class="emblem__logo js-logo" src="assets/acbf-logo.png" alt="ACBF logo" width="140" height="140">
+      <!-- SUMMIT LOGO: assets/summit-logo.png (your original transparent file; .webp copies load faster on phones) -->
+      <div class="summit-logo summit-logo--gate" style="--d:0">
+        <picture class="summit-logo__pic">
+          <source type="image/webp" srcset="assets/summit-logo-800.webp 800w, assets/summit-logo.webp 1400w" sizes="(min-width: 720px) 380px, 82vw">
+          <img src="assets/summit-logo.png" alt="International Investment Summit" width="1400" height="711" decoding="async" fetchpriority="high">
+        </picture>
       </div>
 
-      <p class="meta" style="--d:1">
-        <span class="meta__rule" aria-hidden="true"></span>
-        <span>ACBF SUMMIT 2026</span>
-        <span class="meta__rule" aria-hidden="true"></span>
-      </p>
+      <div class="event event--gate" style="--d:1">
+        <p class="event__title">ACBF INVESTMENT SUMMIT 2026</p>
+        <p class="event__venue">The Maslow Hotel <span class="event__dot event__dot--first" aria-hidden="true">•</span><br class="event__break"> <span class="event__place">Johannesburg <span class="event__dot" aria-hidden="true">•</span> South Africa</span></p>
+        <p class="event__org">Africa Christian Business Fellowship</p>
+        <span class="event__rule" aria-hidden="true"></span>
+      </div>
 
       <h1 class="gate__title" id="gate-title" style="--d:2">PHOTO GALLERY</h1>
 
@@ -88,9 +87,10 @@
     <!-- Top bar: logo + day tabs -->
     <header class="topbar">
       <a class="topbar__brand" href="#top" aria-label="Back to top">
-        <img class="topbar__logo js-logo" src="assets/acbf-logo.png" alt="" width="40" height="40">
+        <!-- ACBF LOGO (top left): assets/acbf-logo-light.png -->
+        <img class="topbar__logo js-logo" src="assets/acbf-logo-light.png" alt="ACBF logo" width="52" height="52">
         <span class="topbar__name">
-          <span class="topbar__event">ACBF Summit 2026</span>
+          <span class="topbar__event">ACBF Investment Summit 2026</span>
           <span class="topbar__sub">Photo gallery</span>
         </span>
       </a>
@@ -103,32 +103,52 @@
 
     <main id="top">
 
-      <!-- Short dark header -->
-      <section class="masthead" aria-labelledby="gallery-title">
-        <div class="masthead__pattern" aria-hidden="true"></div>
-        <svg class="masthead__ring" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="96" class="ring-dash"/>
-          <circle cx="100" cy="100" r="88" class="ring-ticks"/>
-          <circle cx="100" cy="100" r="80" class="ring-hair"/>
+      <!-- HERO: summit banner over a blurred photo.
+           The background photo is set in script.js → HERO_BACKGROUND -->
+      <section class="hero" aria-labelledby="gallery-title">
+        <div class="hero__bg" aria-hidden="true"><img id="hero-bg" alt=""></div>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <!-- Gold geometric lines, as on the banner -->
+        <svg class="hero__lines hero__lines--tl" viewBox="0 0 340 180" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
+          <path pathLength="1" d="M0 170 L330 0"/>
+          <path pathLength="1" d="M66 0 L30 158"/>
+        </svg>
+        <svg class="hero__lines hero__lines--br" viewBox="0 0 720 150" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+          <path pathLength="1" d="M0 150 L70 80 L150 150"/>
+          <path pathLength="1" d="M150 150 L250 70 L340 150 L440 40 L540 150"/>
+          <path pathLength="1" d="M250 70 L440 40"/>
+          <path pathLength="1" d="M440 40 L720 0"/>
+          <path pathLength="1" d="M540 150 L720 55 L660 150"/>
+          <path pathLength="1" d="M340 150 L720 55"/>
         </svg>
 
-        <div class="masthead__content">
-          <p class="meta meta--left">
-            <span>ACBF SUMMIT 2026</span>
-            <span class="meta__rule" aria-hidden="true"></span>
-          </p>
-          <h1 class="masthead__title" id="gallery-title" tabindex="-1">
-            <span class="line"><span>PHOTO GALLERY</span></span>
-          </h1>
-          <p class="masthead__intro">Photos from the summit will be added here throughout the event.</p>
-        </div>
+        <div class="hero__content">
+          <!-- SUMMIT LOGO: assets/summit-logo.png -->
+          <div class="summit-logo summit-logo--hero">
+            <picture class="summit-logo__pic">
+          <source type="image/webp" srcset="assets/summit-logo-800.webp 800w, assets/summit-logo.webp 1400w" sizes="(min-width: 1100px) 640px, (min-width: 720px) 70vw, 90vw">
+          <img src="assets/summit-logo.png" alt="International Investment Summit" width="1400" height="711" decoding="async">
+        </picture>
+          </div>
 
-        <div class="masthead__foot">
-          <a class="scroll-cue" href="#thursday">
-            <span>CHOOSE A DAY</span>
-            <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
-          </a>
-          <button type="button" class="ulink masthead__lock" id="lock-btn">Lock gallery</button>
+          <h1 class="event event--hero" id="gallery-title" tabindex="-1">
+            <span class="event__title">ACBF INVESTMENT SUMMIT 2026</span>
+            <span class="event__venue">The Maslow Hotel <span class="event__dot event__dot--first" aria-hidden="true">•</span><br class="event__break"> <span class="event__place">Johannesburg <span class="event__dot" aria-hidden="true">•</span> South Africa</span></span>
+            <span class="event__org">Africa Christian Business Fellowship</span>
+          </h1>
+          <span class="event__rule" aria-hidden="true"></span>
+
+          <p class="hero__label">PHOTO GALLERY</p>
+          <p class="hero__intro">Photos from the summit will be added here throughout the event.</p>
+
+          <div class="hero__foot">
+            <a class="scroll-cue" href="#thursday">
+              <span>CHOOSE A DAY</span>
+              <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+            </a>
+            <button type="button" class="ulink hero__lock" id="lock-btn">Lock gallery</button>
+          </div>
         </div>
       </section>
 
