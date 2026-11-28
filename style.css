@@ -1,4 +1,4 @@
-/* ==============================================================
+/* /* ==============================================================
    ACBF SUMMIT 2026 – PHOTO GALLERY
    style.css – original charcoal / cream / gold design, mobile first
    (base styles are for phones; @media blocks at the end widen it)
@@ -10,10 +10,10 @@
                       9. Footer
                      10. Lightbox
                      11. Larger screens + reduced motion
-   ============================================================== */
+   ============================================================== 
 
 
-/* 1. TOKENS ---------------------------------------------------- */
+
 :root {
   --charcoal: #12100D;
   --charcoal-2: #1C1915;
@@ -30,7 +30,7 @@
   --gold-line: rgba(214, 169, 74, 0.32);
   --error: #F0B4A6;
 
-  /* Summit banner colours */
+
   --banner-title: #F3DFB2;
   --banner-gold: #E3C17A;
   --banner-line: #D9B877;
@@ -48,7 +48,6 @@
 }
 
 
-/* 2. BASE ------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 4.25rem; }
@@ -84,9 +83,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 
-/* 3. SHARED PIECES -------------------------------------------- */
 
-/* Gold underline that draws in on hover */
+
 .ulink {
   background-image: linear-gradient(var(--gold-bright), var(--gold-bright));
   background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat;
@@ -131,7 +129,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .meta--left { justify-content: flex-start; }
 .meta__rule { width: 1.75rem; height: 1px; background: currentColor; opacity: 0.7; }
 
-/* Ring parts (logo ring, header ring, "access granted") */
+
 .ring-dash, .ring-ticks, .ring-hair, .ring-draw { fill: none; }
 .ring-dash { stroke: var(--gold); stroke-width: 1; stroke-dasharray: 14 6; opacity: 0.7; }
 .ring-ticks { stroke: var(--gold-bright); stroke-width: 6; stroke-dasharray: 1 4.2; opacity: 0.75; }
@@ -139,7 +137,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ring-diamonds { fill: var(--gold-bright); }
 
 
-/* 4. PIN SCREEN ------------------------------------------------ */
+
 .gate {
   position: fixed; inset: 0; z-index: 50;
   display: grid; place-items: center;
@@ -197,7 +195,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .pin__digit {
   width: 3.4rem; height: 4.1rem; padding: 0;
   text-align: center;
-  font-family: var(--font-display); font-size: 1.8rem;          /* > 16px: no iOS zoom */
+  font-family: var(--font-display); font-size: 1.8rem;          
   color: var(--cream); caret-color: var(--gold-bright);
   background: rgba(248, 245, 238, 0.04);
   border: 1px solid rgba(214, 169, 74, 0.35); border-radius: 2px;
@@ -231,7 +229,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: 0.76rem; line-height: 1.55; color: var(--cream-faint);
 }
 
-/* ACCESS GRANTED */
+
 .granted {
   position: fixed; inset: 0; z-index: 60;
   display: grid; place-items: center;
@@ -255,7 +253,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .granted.is-active .granted__sub { opacity: 1; }
 
 
-/* 5. TOP BAR + HEADER ----------------------------------------- */
+
 .topbar {
   position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
@@ -291,7 +289,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .daynav__dot { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid var(--gold); }
 .daynav__link.is-ready .daynav__dot { background: var(--gold-bright); border-color: var(--gold-bright); }
 
-/* Summit lockup (recreated from the banner so it stays sharp) */
+
 .event { display: flex; flex-direction: column; align-items: center; text-align: center; font-family: var(--font-event); }
 .event__title {
   font-weight: 400; letter-spacing: 0.01em; line-height: 1.12;
@@ -301,7 +299,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .event__venue { font-weight: 500; color: var(--white); line-height: 1.35; text-wrap: balance; }
 .event__dot { display: inline-block; margin: 0 0.3em; font-size: 0.8em; vertical-align: 0.08em; }
 .event__place { white-space: nowrap; }
-/* Phones: venue breaks cleanly onto two lines (no stray dot) */
+
 .event__break { display: none; }
 .event--hero .event__break { display: inline; }
 .event--hero .event__dot--first { display: none; }
@@ -320,9 +318,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .event--gate .event__org { margin-top: 0.15rem; font-size: 0.78rem; }
 .event--gate .event__rule { width: 11rem; margin-top: 1rem; }
 
-/* International Investment Summit logo */
+
 .summit-logo { position: relative; isolation: isolate; display: flex; justify-content: center; }
-/* A soft warm light behind the logo keeps its green lettering readable */
+
 .summit-logo::before {
   content: ""; position: absolute; inset: -18% -12%; z-index: -1;
   background: radial-gradient(closest-side, rgba(214, 190, 140, 0.34), rgba(214, 190, 140, 0.12) 60%, transparent);
@@ -332,11 +330,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .summit-logo--gate { width: min(22rem, 86vw); margin: 0 auto 1.25rem; }
 .summit-logo--hero { width: min(40rem, 90vw); }
 
-/* HERO */
+
 .hero {
   position: relative; overflow: hidden;
   display: grid; place-items: center;
-  padding: 3rem var(--pad) 4.5rem;     /* room for the corner lines */
+  padding: 3rem var(--pad) 4.5rem;     
   background: var(--charcoal);
   color: var(--cream);
   text-align: center;
@@ -358,7 +356,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     linear-gradient(to bottom, rgba(18, 16, 13, 0.25), rgba(18, 16, 13, 0.6));
 }
 
-/* Gold lines draw themselves in */
+
 .hero__lines { position: absolute; pointer-events: none; fill: none; stroke: var(--banner-line); stroke-width: 1.2; opacity: 0.6; }
 .hero__lines path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--ease-out) 0.3s; }
 .app.is-revealed .hero__lines path { stroke-dashoffset: 0; }
@@ -387,7 +385,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .event--hero .event__org { margin-top: 0.35rem; font-size: clamp(0.88rem, 3.2vw, 1.3rem); }
 .hero__content > .event__rule { width: min(16rem, 60%); margin-top: 1.25rem; }
 
-/* Lockup lines rise in, one after another */
 .event--hero > span:not(.event__dot) {
   opacity: 0; transform: translateY(14px);
   transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
@@ -434,7 +431,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero__lock:hover { color: var(--cream); }
 
 
-/* 6. DAY SECTIONS ---------------------------------------------- */
+
 .day { position: relative; }
 .day--light { background: var(--cream); color: var(--ink); }
 .day--dark  { color: var(--cream); }
@@ -481,15 +478,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .day__btn[href]:hover { background: #E2B85C; transform: translateY(-1px); box-shadow: 0 10px 30px -12px rgba(214, 169, 74, 0.6); }
 .day__btn[href]:hover .day__arrow { transform: translateX(4px); }
 
-/* Waiting for its Drive link */
+
 .day__btn.is-disabled { background: transparent; cursor: not-allowed; }
 .day--light .day__btn.is-disabled { color: rgba(18, 16, 13, 0.4); border: 1px dashed rgba(18, 16, 13, 0.25); }
 .day--dark .day__btn.is-disabled { color: var(--cream-faint); border: 1px dashed rgba(248, 245, 238, 0.28); }
 
 
-/* 7. CAROUSEL -------------------------------------------------- */
+
 .carousel {
-  --slide-w: 86%;          /* phones: one main photo, a hint of the next */
+  --slide-w: 86%;          
   --gap: 0.6rem;
   margin: 1.5rem calc(var(--pad) * -1) 0;
 }
@@ -521,7 +518,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .slide__btn { display: block; width: 100%; height: 100%; cursor: zoom-in; }
 .slide__btn:focus-visible { outline-offset: -4px; }
 
-/* Blurred copy fills the frame; the real photo sits on top, whole */
+
 .slide__bg {
   position: absolute; inset: -8%;
   width: 116%; height: 116%; max-width: none;
@@ -530,7 +527,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .slide__img {
   position: relative; width: 100%; height: 100%;
-  object-fit: contain;      /* never cropped, never stretched */
+  object-fit: contain;      
   -webkit-user-drag: none;
   transition: transform 1.2s var(--ease-out);
 }
@@ -574,7 +571,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .carousel__dot:hover::before { background: var(--gold-bright); }
 
 
-/* 8. PURPLE BAND + GLOBE --------------------------------------- */
+
 .later { position: relative; overflow: hidden; background: var(--purple); }
 .later__pattern {
   position: absolute; inset: 0; pointer-events: none;
@@ -599,7 +596,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .g-africa { fill: var(--gold-bright); opacity: 0.92; }
 
 
-/* 9. FOOTER ---------------------------------------------------- */
 .footer { background: var(--charcoal); color: var(--cream); }
 .footer .band { opacity: 0.4; }
 .footer__inner {
@@ -627,7 +623,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .signature:hover .signature__url { color: var(--cream); }
 
 
-/* 10. LIGHTBOX ------------------------------------------------- */
+
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
   display: grid; grid-template-rows: auto 1fr;
@@ -680,7 +676,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .lightbox__nav--next { right: calc(50% - 4rem); }
 
 
-/* KEYFRAMES */
+
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @keyframes progress { to { transform: scaleX(1); } }
@@ -691,7 +687,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 
-/* 11. LARGER SCREENS ------------------------------------------- */
+
 @media (max-width: 360px) {
   .pin__digit { width: 3rem; height: 3.7rem; }
   .daynav__link { padding: 0 0.4rem; font-size: 0.8rem; }
@@ -758,7 +754,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 
-/* REDUCED MOTION ---------------------------------------------- */
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -769,4 +765,4 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .event--hero > span, .hero__logo, .summit-logo--hero { opacity: 1; transform: none; }
   .hero__lines path { stroke-dashoffset: 0; }
   .carousel__progress { display: none; }
-}
+} */
